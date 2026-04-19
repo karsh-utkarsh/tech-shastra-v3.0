@@ -1985,7 +1985,10 @@ const EventModal = ({ event, onClose, dayColor }) => {
           </div>
         </div>
         <div className="modal-footer">
-
+          <Link to="/register" className="register-btn" style={{ '--btn-color': event.color }}>
+            <span className="btn-glow" />
+            PARTICIPATE
+          </Link>
           <button className="close-text-btn" onClick={onClose}>← Back to Events</button>
         </div>
       </div>
