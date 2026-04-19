@@ -193,143 +193,30 @@ const DAYS = {
 
         description: 'Participants identify and correct faults in electrical circuits within a limited time. The challenge evaluates debugging skills, accuracy, and technical understanding.',
 
-        rules: [
-          '• Team size: 2–3 members.',
-          '• Faulty circuit will be provided.',
-          '• Time limit: 15–20 minutes.',
-          '• Only provided components allowed.',
-          '• No communication with other teams.',
-          '• Scientific calculator allowed.',
-          '• Accuracy and speed determine scoring.',
-        ],
-      },
-      {
-        id: 'd1e12',
-        name: 'BEAT MATRIX',
-        tagline: 'A high-energy group dance competition focused on creativity, precision, and stage presence.',
-        category: 'ELECTRICAL',
-
-        venue: 'AUDITORIUM (MAIN BUILDING 2ND FLOOR)',
-
-        icon: '',
-        color: '#ff2e63',
-        accent: 'rgba(255, 46, 99, 0.15)',
-        image: 'beat_matrix',
-        team: 'Team of 2–8',
-
-        description: 'Participants perform choreographed dance routines showcasing creativity, synchronization, and expression. The event evaluates technical skills, stage presence, and originality while ensuring safety and discipline throughout the performance.',
-
-        rules: [
-          '• Team size: 2–8 members.',
-          '• Performance duration: 4–5 minutes.',
-          '• Music must be submitted in MP3 format before the deadline.',
-          '• Carry a backup music file on a USB device.',
-          '• Props are allowed but must be safe and manageable within 30 seconds setup/removal.',
-          '• Costumes must be appropriate and non-offensive.',
-          '• Any form of misconduct leads to disqualification.',
-          '• Participants must arrive at least 2 hours before performance.',
-          '• Dangerous choreography is not allowed.',
-        ],
-      },{
-        id: 'd1e1',
-        name: 'CODE RELAY ',
-        tagline: 'Code Relay is a high-speed, collaborative programming challenge where teams must solve complex problems through a series of "blind" handoffs, testing code comprehension and adaptability under pressure.',
-        category: 'CSE',
-        team: 'Team of 4',
-        venue: 'Main Building, Computer Lab 3 & 4',
+  rules: [
+    '• Team size must be 3 to 4 members. No changes allowed after registration.',
+    '• Only materials provided or approved by organizers can be used.',
+    '• Teams must design a gravity-driven hydraulic track from reservoir to outlet.',
+    '• System must manage flow velocity, turbulence, and energy losses.',
+    '• Sharp bends, loops, and cross-sections may be included as per design.',
+    '• Judged on efficiency, design innovation, and volume/time performance.',
+  ],
 
 
-        color: '#ff3a5e',
-        accent: 'rgba(255,58,94,0.15)',
-        image: 'code_relay',
-        description:
-          'Code Relay is an intense test of a teams ability to maintain logic and momentum without verbal communication. Teams are tasked with solving a difficult problem statement, but there is a significant twist: only one member codes at a time. Every 10 minutes, the active programmer is swapped out, and the next teammate must take over. The incoming member will have no prior knowledge of the specific logic or variables their teammate was using and must quickly analyze the existing code to continue building toward a functional solution.',
-        rules: [
-          '●	Team Structure: Teams must consist of a fixed number of participants, typically 3 to 4 members per team.',
-          '●	The Swap: Participants will switch stations strictly every 10 minutes upon a designated signal or buzzer.',
-          '●	No Communication: There is a strict zero-communication policy during the swap; teammates cannot discuss the problem statement, logic, or code structure.',
-          '●	Code Continuity: The incoming member must read the code left by the previous member to understand the flow before continuing the work.',
-          '●	Code Modification: Members are allowed to modify or delete previous code if they believe it is incorrect, though this consumes the teams allotted time.',
-          '●	Evaluation: Teams are judged based on the final code’s functionality, its ability to pass hidden test cases, and completion within the total time limit. ',
-
-        ],
-      },
-      {
-        id: 'd1e2',
-        name: 'ESCAPE THE ROOM ',
-        tagline: 'Description Escape the Room is an immersive, solo puzzle-based challenge that tasks participants with decoding high-stakes clues and logical riddles to "escape" a secured environment within a strict time limit.',
-        category: 'CSE',
-
-        venue: 'Main Building, Computer Lab 3 & 4',
-        team: 'solo',
-        icon: '💻',
-        color: '#00d4ff',
-        accent: 'rgba(0,212,255,0.15)',
-        image: 'escape',
-        description:
-          '',
-        rules: [
-          '● Objective: Participants are trapped in a secured environment and must decode clues and solve puzzles to escape before the timer expires.',
-          '● Participation Mode: This is strictly a SOLO event.',
-          '● Time Constraint: Every second counts; participants have a limited amount of time to think fast and act smart.',
-          '● No External Support: Mobile devices and all forms of communication with the outside world or external assistance are strictly forbidden.',
-          '● Sequential Progression: The challenge is designed in layers; puzzles must be solved in the correct sequence to progress through the system.',
-          '● Observation and Care: Every detail or symbol could be a clue. Participants must handle all objects with care, as intelligence—not force—is required to solve the tasks.',
-          '● Disqualification: Any attempts to cheat, skip steps, damage objects, or break rules will result in immediate mission termination.',
-          '● Authority: All decisions made by the event coordinators are final and cannot be challenged.',
-        ],
-      },
-      {
-        id: 'd1e3',
-        name: 'INCEPTION-X',
-        tagline: 'Inception-X is a premier startup ideation stage where aspiring entrepreneurs pitch AI-driven business solutions, focusing on market strategy, innovation, and technical viability rather than live coding.',
-        category: 'CSE',
-
-        venue: 'Main Building, G8, ',
-        team: 'Team of 2 to 4',
-        icon: '',
-        color: '#7b2fff',
-        accent: 'rgba(123,47,255,0.15)',
-        image: 'inception',
-        description:
-          'This competition serves as a platform for visionary thinkers to showcase their business acumen by identifying real-world market gaps and proposing scalable AI solutions. Participants focus entirely on product formulation and strategy, pitching comprehensive ideas—ranging from AI-powered educational platforms to intelligent healthcare assistants. It is a true test of a teams ability to design a technically sound product that balances cutting-edge innovation with a sustainable revenue model and clear market impact.',
-        rules: [
-          '●	The Pitch: Teams are allotted exactly 7 minutes for a slide deck presentation, followed by a 3-minute Q&A session with the judging panel.',
-          '●	Core Requirement: The proposed solution must prominently feature Artificial Intelligence (e.g., Machine Learning, LLMs, Computer Vision) as a core functional component, not merely as a buzzword.',
-          '●	Deliverables: Presentations must include a problem statement, AI-based solution, target audience analysis, revenue model, and a brief technical architecture overview.',
-          '●	Visuals: While a working prototype is not required, teams are highly encouraged to include clear wireframes or high-fidelity mockups to demonstrate their vision.',
-          '●	Originality: All ideas must be original; plagiarizing existing startups without a significant, innovative pivot will lead to immediate disqualification.',
-          '●	Evaluation Criteria: Scoring is based on innovation, market feasibility, technical logic, presentation delivery, and the depth of the proposed AI integration.',
-          '',
-          '',
-        ],
-      },
-      {
-        id: 'd1e4',
-        name: 'BATTLEGRID (BGMI)',
-        tagline: 'Description BATTLEGRID is a high-intensity mobile e-sports tournament where squads compete in a tactical battle royale format to crown the sharpest survivors of the fest.',
-        category: 'CSE',
-
-        venue: ': Main Building, lab 2 / Galleries',
+}
 
 
-        color: '#ffd700',
-        accent: 'rgba(255,215,0,0.15)',
-        image: 'bgmi',
-        team: 'Team of 4',
-        description:
-          'BATTLEGRID brings together the universitys best squads for a high-stakes survival challenge. Moving away from technical coding skills, this adrenaline-fueled arena focuses on squad coordination, lightning-fast reflexes, and strategic positioning. Teams must navigate intense combat scenarios, manage resources, and outlast their opponents under pressure. It is a dedicated space for competitive entertainment designed to find the most elite tactical players on the battleground.',
-        rules: [
-          '●	Team Structure & Eligibility: Each team must consist of exactly 4 players (Squad) with an optional single substitute; players are restricted to participating in only one team.',
-          '●	Match Format: Matches are conducted in TPP (Third Person Perspective) via custom rooms, utilizing maps like Erangel for primary rounds and Miramar for the finale.',
-          '●	Scoring System: Rankings are determined by a combination of Kill Points (1 point per kill) and Placement Points based on the official scoreboard shared prior to the match.',
-          '●	Fair Play: The use of emulators, hacks, mods, or any third-party tools is strictly prohibited and results in immediate disqualification.',
-          '●	Match Discipline: Players must provide their own mobile devices and stable internet; all squads must be present in the custom room 10–15 minutes before the start time.',
-          '●	Conduct: Teams must maintain sportsmanship at all times; any misconduct will lead to expulsion from the tournament.',
-          '●	Authority: The organizers decisions regarding disputes or match results are final and binding for all participants.',
 
-        ],
-      },
+
+
+
+
+
+
+
+
+
+
 
       ],
   },

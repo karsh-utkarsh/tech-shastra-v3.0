@@ -58,39 +58,38 @@ function TermsModal({ onAgree }) {
           <h2>Terms & Conditions</h2>
           <p className="terms-subtitle">TechShastra 2026 — Please read before registering</p>
         </div>
-<div className="terms-body">
-  <p style={{fontWeight:"bold", fontSize: "20px" }}>By registering for TechShastra 2026, you agree to the following:</p>
-  <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
-    <li>Participants can register for multiple events (solo and/or team) with a single registration.</li>
-    <li>Participants must review the event schedule/timeline to avoid clashes.</li>
-    <li>It is strongly recommended to read all event details before registration.</li>
-  </ul>
+        <div className="terms-body">
+          <p style={{ fontWeight: "bold", fontSize: "20px" }}>By registering for TechShastra 2026, you agree to the following:</p>
+          <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
+            <li>Participants can register for multiple events (solo and/or team) with a single registration.</li>
+            <li>Participants must review the event schedule/timeline to avoid clashes.</li>
+            <li>It is strongly recommended to read all event details before registration.</li>
+          </ul>
 
-  <p style={{ fontWeight: "bold" }}>Registration Fee Structure</p>
+          <p style={{ fontWeight: "bold" }}>Registration Fee Structure</p>
 
-  <p style={{ fontWeight: "bold" }}>For NSU Students:</p>
-  <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
-    <li>Solo Participation: ₹250</li>
-    <li>Team Participation: ₹250 (per team)</li>
-  </ul>
+          <p style={{ fontWeight: "bold" }}>For NSU Students:</p>
+          <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
+            <li>Solo Participation: ₹250</li>
+            <li>Team Participation: ₹250 (per team)</li>
+          </ul>
 
-  <p style={{ fontWeight: "bold" }}>For Students from Other Schools/Colleges/Institutes/Universities:</p>
-  <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
-    <li>Solo Participation: ₹500</li>
-    <li>Team Participation: ₹500 (per team)</li>
-  </ul>
+          <p style={{ fontWeight: "bold" }}>For Students from Other Schools/Colleges/Institutes/Universities:</p>
+          <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
+            <li>Solo Participation: ₹500</li>
+            <li>Team Participation: ₹500 (per team)</li>
+          </ul>
 
-  <p style={{ fontWeight: "bold" }}>Important Notes:</p>
-  <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
-    <li>Registration fees are strictly non-refundable under any circumstances.</li>
-    <li>Participants must retain proof of payment for verification purposes.</li>
-    <li>Any incorrect or excess payment will not be considered valid and will not be refunded.</li>
-    <li>Participants are solely responsible for selecting the correct category (NSU/Other, Solo/Team) before payment.</li>
-    <li>The organizing team will not be responsible for registration failures due to incorrect information or payment errors.</li>
-    <li>In case of confusion, participants are advised to verify details through official contacts or social media channels before making payment.</li>
-  </ul>
-</div>
-
+          <p style={{ fontWeight: "bold" }}>Important Notes:</p>
+          <ul style={{ listStyleType: "disc", paddingLeft: "1.5rem" }}>
+            <li>Registration fees are strictly non-refundable under any circumstances.</li>
+            <li>Participants must retain proof of payment for verification purposes.</li>
+            <li>Any incorrect or excess payment will not be considered valid and will not be refunded.</li>
+            <li>Participants are solely responsible for selecting the correct category (NSU/Other, Solo/Team) before payment.</li>
+            <li>The organizing team will not be responsible for registration failures due to incorrect information or payment errors.</li>
+            <li>In case of confusion, participants are advised to verify details through official contacts or social media channels before making payment.</li>
+          </ul>
+        </div>
         <div className="terms-footer">
           <button className="btn btn-submit" onClick={onAgree}>
             I Agree & Continue ✦
@@ -107,17 +106,17 @@ const STEPS = [
   { id: 2, label: "Institute" },
 ];
 
-const NSUT_NAME = "Netaji Subhas University";
+const NSU_NAME = "Netaji Subhas University";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5000";
 
 const initialData = {
-  // Step 1 – Personal
   fullName: "",
   email: "",
   contactNumber: "",
   whatsappNumber: "",
+  password: "",
   gender: "",
-  // Step 2 – Institute
-  isNSUT: false,
+  isNSU: false,         // ✅ ONE key used everywhere
   college: "",
   university: "",
   collegeId: null,
@@ -132,8 +131,8 @@ function validateStep(step, data) {
   if (step === 1) {
     if (!data.fullName.trim()) errors.fullName = "Full name is required";
     if (!data.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) errors.email = "Valid email required";
-    if (!data.contactNumber.match(/^\+91?\d{10}$/)) errors.contactNumber = "Valid phone required";
-    if (!data.whatsappNumber.match(/^\+91?\d{10}$/)) errors.whatsappNumber = "Valid WhatsApp required";
+    if (!data.contactNumber.match(/^\d{10}$/)) errors.contactNumber = "Valid phone required";
+    if (!data.whatsappNumber.match(/^\d{10}$/)) errors.whatsappNumber = "Valid WhatsApp required";
     if (!data.gender) errors.gender = "Select gender";
   }
   if (step === 2) {
@@ -166,7 +165,7 @@ function IconInput({ icon, ...props }) {
   );
 }
 
-// ─── STEP 1 – PERSONAL INFO ───────────────────────────────────────────────────
+// ─── STEP 1 ───────────────────────────────────────────────────────────────────
 function Step1({ data, onChange, errors }) {
   return (
     <div className="step-enter">
@@ -198,7 +197,7 @@ function Step1({ data, onChange, errors }) {
           <IconInput
             icon="☎"
             type="tel"
-            placeholder="+91 98765 43210"
+            placeholder="98765 43210"
             value={data.contactNumber}
             onChange={(e) => onChange("contactNumber", e.target.value)}
           />
@@ -208,9 +207,19 @@ function Step1({ data, onChange, errors }) {
           <IconInput
             icon="💬"
             type="tel"
-            placeholder="+91 98765 43210"
+            placeholder="98765 43210"
             value={data.whatsappNumber}
             onChange={(e) => onChange("whatsappNumber", e.target.value)}
+          />
+        </Field>
+
+        <Field label="Password">
+          <IconInput
+            icon="🔒"
+            type="password"
+            placeholder="Enter password"
+            value={data.password || ""}
+            onChange={(e) => onChange("password", e.target.value)}
           />
         </Field>
 
@@ -238,7 +247,7 @@ function Step1({ data, onChange, errors }) {
   );
 }
 
-// ─── STEP 2 – INSTITUTE INFO ──────────────────────────────────────────────────
+// ─── STEP 2 ───────────────────────────────────────────────────────────────────
 function Step2({ data, onChange, errors }) {
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef();
@@ -253,15 +262,15 @@ function Step2({ data, onChange, errors }) {
         <span className="section-icon">🏛️</span> Institute Details
       </p>
 
-      {/* ─── NSUT QUICK-FILL CHECKBOX ─────────────────────────────────── */}
+      {/* ✅ checked and onChange both use "isNSU" */}
       <label className="nsut-checkbox-wrap">
         <input
           type="checkbox"
-          checked={data.isNSUT}
-          onChange={(e) => onChange("isNSUT", e.target.checked)}
+          checked={data.isNSU}
+          onChange={(e) => onChange("isNSU", e.target.checked)}
         />
         <span className="nsut-checkbox-label">
-          <span className="nsut-badge">NSUT</span>
+          <span className="nsut-badge">NSU</span>
           I am a student of Netaji Subhas University
         </span>
       </label>
@@ -273,8 +282,8 @@ function Step2({ data, onChange, errors }) {
             placeholder="Cosmos Institute of Technology"
             value={data.college}
             onChange={(e) => onChange("college", e.target.value)}
-            readOnly={data.isNSUT}
-            className={data.isNSUT ? "input-autofilled" : ""}
+            readOnly={data.isNSU}
+            className={data.isNSU ? "input-autofilled" : ""}
           />
         </Field>
 
@@ -284,8 +293,8 @@ function Step2({ data, onChange, errors }) {
             placeholder="Stellar University"
             value={data.university}
             onChange={(e) => onChange("university", e.target.value)}
-            readOnly={data.isNSUT}
-            className={data.isNSUT ? "input-autofilled" : ""}
+            readOnly={data.isNSU}
+            className={data.isNSU ? "input-autofilled" : ""}
           />
         </Field>
 
@@ -377,6 +386,35 @@ function SuccessScreen({ regId }) {
   );
 }
 
+// ─── ERROR BANNER ─────────────────────────────────────────────────────────────
+function ErrorBanner({ message, onDismiss }) {
+  if (!message) return null;
+  return (
+    <div
+      style={{
+        background: "rgba(255,80,80,0.15)",
+        border: "1px solid rgba(255,80,80,0.4)",
+        borderRadius: "8px",
+        padding: "0.75rem 1rem",
+        marginBottom: "1rem",
+        color: "#ff6b6b",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        fontSize: "0.9rem",
+      }}
+    >
+      <span>⚠ {message}</span>
+      <button
+        onClick={onDismiss}
+        style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", fontSize: "1.1rem" }}
+      >
+        ✕
+      </button>
+    </div>
+  );
+}
+
 // ─── MAIN COMPONENT ───────────────────────────────────────────────────────────
 export default function RegistrationForm({ onSubmit }) {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -386,23 +424,20 @@ export default function RegistrationForm({ onSubmit }) {
   const [submitted, setSubmitted] = useState(false);
   const [regId, setRegId] = useState("");
   const [loading, setLoading] = useState(false);
+  const [apiError, setApiError] = useState("");
 
-  // ─── NSUT AUTO-FILL EFFECT ────────────────────────────────────────────────
+  // ✅ Watches data.isNSU — now consistent with the key used everywhere else
   useEffect(() => {
-    if (data.isNSUT) {
-      setData((d) => ({
-        ...d,
-        college: NSUT_NAME,
-        university: NSUT_NAME,
-      }));
+    if (data.isNSU) {
+      setData((d) => ({ ...d, college: NSU_NAME, university: NSU_NAME }));
     } else {
       setData((d) => ({
         ...d,
-        college: d.college === NSUT_NAME ? "" : d.college,
-        university: d.university === NSUT_NAME ? "" : d.university,
+        college: d.college === NSU_NAME ? "" : d.college,
+        university: d.university === NSU_NAME ? "" : d.university,
       }));
     }
-  }, [data.isNSUT]);
+  }, [data.isNSU]);
 
   function onChange(key, val) {
     setData((d) => ({ ...d, [key]: val }));
@@ -419,36 +454,48 @@ export default function RegistrationForm({ onSubmit }) {
   function back() {
     setStep((s) => s - 1);
     setErrors({});
+    setApiError("");
   }
 
   async function handleSubmit() {
     const errs = validateStep(2, data);
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+
     setLoading(true);
+    setApiError("");
 
-    const formData = new FormData();
-    Object.entries(data).forEach(([k, v]) => {
-      if (k === "collegeId" && v) formData.append("collegeId", v);
-      else if (Array.isArray(v)) formData.append(k, JSON.stringify(v));
-      else formData.append(k, v ?? "");
-    });
+    try {
+      const payload = {
+        ...data,
+        gender: data.gender.toLowerCase(),
+        collegeId: undefined, // file excluded from JSON body
+      };
 
-    // ── BACKEND HOOK ────────────────────────────────────────────────────────
-    // const res = await fetch("https://your-api.com/register", {
-    //   method: "POST",
-    //   body: formData,
-    // });
-    // const json = await res.json();
-    // setRegId(json.registrationId);
-    // ── END BACKEND HOOK ────────────────────────────────────────────────────
+      const res = await fetch(`${API_URL}/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    await new Promise((r) => setTimeout(r, 1400));
-    const mockId = "EVT-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    setRegId(mockId);
-    if (onSubmit) onSubmit(formData);
+      const json = await res.json();
 
-    setLoading(false);
-    setSubmitted(true);
+      if (!res.ok) {
+        throw new Error(json.message || `Server error ${res.status}`);
+      }
+
+      setRegId(json.token);
+      if (onSubmit) onSubmit(payload);
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      setApiError(
+        err.message === "Failed to fetch"
+          ? "Cannot reach the server. Make sure the backend is running on " + API_URL
+          : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   const progress = ((step - 1) / (STEPS.length - 1)) * 100;
@@ -462,14 +509,11 @@ export default function RegistrationForm({ onSubmit }) {
       )}
 
       <div className="form-wrapper">
-        {/* Header */}
         <div className="form-header">
-          
           <h1 className="form-title">EVENT REGISTRATION</h1>
           <p className="form-subtitle">TechShastra 2026</p>
         </div>
 
-        {/* Progress */}
         {!submitted && (
           <div className="progress-container">
             <div className="step-labels">
@@ -496,14 +540,18 @@ export default function RegistrationForm({ onSubmit }) {
           </div>
         )}
 
-        {/* Card */}
         <div className="form-card">
           {submitted ? (
             <SuccessScreen regId={regId} />
           ) : (
             <>
               {step === 1 && <Step1 data={data} onChange={onChange} errors={errors} />}
-              {step === 2 && <Step2 data={data} onChange={onChange} errors={errors} />}
+              {step === 2 && (
+                <>
+                  <Step2 data={data} onChange={onChange} errors={errors} />
+                  <ErrorBanner message={apiError} onDismiss={() => setApiError("")} />
+                </>
+              )}
 
               <div className="form-nav">
                 {step > 1 && (

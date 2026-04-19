@@ -1,5 +1,9 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/login.css";
+
+// ─── CONFIG ───────────────────────────────────────────────────────────────────
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5000";
 
 // ─── STARFIELD ────────────────────────────────────────────────────────────────
 function Starfield() {
@@ -20,7 +24,6 @@ function Starfield() {
       <div className="lg-nebula lg-nebula-2" />
       <div className="lg-nebula lg-nebula-3" />
 
-      {/* Large planet — top right */}
       <div className="lg-orbit-tr">
         <div className="lg-ring lg-ring-1" />
         <div className="lg-ring lg-ring-2" />
@@ -31,7 +34,6 @@ function Starfield() {
         </div>
       </div>
 
-      {/* Small planet — bottom left */}
       <div className="lg-orbit-bl">
         <div className="lg-ring lg-ring-1" />
         <div className="lg-planet-sm">
@@ -39,7 +41,6 @@ function Starfield() {
         </div>
       </div>
 
-      {/* Micro planet — mid left */}
       <div className="lg-orbit-ml">
         <div className="lg-ring lg-ring-1" />
         <div className="lg-planet-xs" />
@@ -65,7 +66,7 @@ function Starfield() {
   );
 }
 
-// ─── SHOOTING STAR ────────────────────────────────────────────────────────────
+// ─── SHOOTING STARS ───────────────────────────────────────────────────────────
 function ShootingStars() {
   return (
     <div className="lg-shooting-stars" aria-hidden="true">
@@ -76,14 +77,68 @@ function ShootingStars() {
   );
 }
 
+// ─── ERROR BANNER ─────────────────────────────────────────────────────────────
+function ErrorBanner({ message, onDismiss }) {
+  if (!message) return null;
+  return (
+    <div
+      style={{
+        background: "rgba(255,80,80,0.15)",
+        border: "1px solid rgba(255,80,80,0.4)",
+        borderRadius: "8px",
+        padding: "0.75rem 1rem",
+        marginBottom: "1rem",
+        color: "#ff6b6b",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        fontSize: "0.9rem",
+      }}
+    >
+      <span>⚠ {message}</span>
+      <button
+        onClick={onDismiss}
+        style={{
+          background: "none",
+          border: "none",
+          color: "inherit",
+          cursor: "pointer",
+          fontSize: "1.1rem",
+        }}
+      >
+        ✕
+      </button>
+    </div>
+  );
+}
+
+// ─── SUCCESS STATE ────────────────────────────────────────────────────────────
+function SuccessState({ name }) {
+  return (
+    <div className="lg-success">
+      <div className="lg-success-orbit">
+        <div className="lg-success-ring" />
+        <div className="lg-success-planet">✓</div>
+      </div>
+      <p className="lg-success-title">Welcome back, {name}</p>
+      <p className="lg-success-sub">Identity confirmed. Redirecting…</p>
+      <div className="lg-success-bar">
+        <div className="lg-success-fill" />
+      </div>
+    </div>
+  );
+}
+
 // ─── MAIN LOGIN COMPONENT ─────────────────────────────────────────────────────
 export default function LoginPage({ onLogin }) {
-  const [mode, setMode] = useState("login"); // "login" | "forgot"
+  const navigate = useNavigate();
+
+  const [mode, setMode] = useState("login");
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [forgotSent, setForgotSent] = useState(false);
-
+  const [apiError, setApiError] = useState("");
   const [form, setForm] = useState({ email: "", password: "", remember: false });
   const [forgotEmail, setForgotEmail] = useState("");
   const [errors, setErrors] = useState({});
@@ -91,6 +146,7 @@ export default function LoginPage({ onLogin }) {
   function onChange(k, v) {
     setForm((f) => ({ ...f, [k]: v }));
     setErrors((e) => ({ ...e, [k]: undefined }));
+    setApiError("");
   }
 
   function validate() {
@@ -102,22 +158,57 @@ export default function LoginPage({ onLogin }) {
     return errs;
   }
 
+  // ─── LOGIN ─────────────────────────────────────────────────────────────────
   async function handleLogin() {
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
+
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1500));
-    setLoading(false);
-    setSuccess(true);
-    if (onLogin) onLogin(form);
+    setApiError("");
+
+    try {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+        }),
+      });
+
+      const json = await res.json();
+      console.log("LOGIN RESPONSE:", json);
+
+      if (!res.ok) throw new Error(json.message || `Server error ${res.status}`);
+
+      if (json.token) {
+        localStorage.setItem("token", json.token);
+      }
+
+      setSuccess(true);
+      if (onLogin) onLogin(json);
+      setTimeout(() => navigate("/dashboard"), 1800);
+
+    } catch (err) {
+      setApiError(
+        err.message === "Failed to fetch"
+          ? "Cannot reach the server. Make sure the backend is running on " + API_URL
+          : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
+  // ─── FORGOT PASSWORD ───────────────────────────────────────────────────────
   async function handleForgot() {
     if (!forgotEmail.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
       setErrors({ forgotEmail: "Enter a valid email" });
       return;
     }
     setLoading(true);
+    // TODO: hook up real endpoint when ready
+    // await fetch(`${API_URL}/api/auth/forgot-password`, { method: "POST", ... })
     await new Promise((r) => setTimeout(r, 1200));
     setLoading(false);
     setForgotSent(true);
@@ -130,7 +221,6 @@ export default function LoginPage({ onLogin }) {
 
       <div className="lg-wrapper">
         <div className="lg-card">
-          {/* ── Glow halo behind card ── */}
           <div className="lg-card-halo" />
 
           {/* ── Header ── */}
@@ -166,10 +256,12 @@ export default function LoginPage({ onLogin }) {
               errors={errors}
               showPass={showPass}
               loading={loading}
+              apiError={apiError}
               onChange={onChange}
+              onDismissError={() => setApiError("")}
               onTogglePass={() => setShowPass((v) => !v)}
               onSubmit={handleLogin}
-              onForgot={() => { setMode("forgot"); setErrors({}); }}
+              onForgot={() => { setMode("forgot"); setErrors({}); setApiError(""); }}
             />
           ) : (
             <ForgotForm
@@ -187,7 +279,7 @@ export default function LoginPage({ onLogin }) {
         {/* ── Register link ── */}
         {mode === "login" && !success && (
           <p className="lg-register-link">
-            New to Techshastra {" "} 
+            New to Techshastra?{" "}
             <a href="/register" className="lg-link">Register Here →</a>
           </p>
         )}
@@ -197,9 +289,14 @@ export default function LoginPage({ onLogin }) {
 }
 
 // ─── LOGIN FORM ───────────────────────────────────────────────────────────────
-function LoginForm({ form, errors, showPass, loading, onChange, onTogglePass, onSubmit, onForgot }) {
+function LoginForm({
+  form, errors, showPass, loading, apiError,
+  onChange, onDismissError, onTogglePass, onSubmit, onForgot,
+}) {
   return (
     <div className="lg-form-body">
+      <ErrorBanner message={apiError} onDismiss={onDismissError} />
+
       {/* Email */}
       <div className="lg-field">
         <label className="lg-label">Email Address</label>
@@ -244,6 +341,7 @@ function LoginForm({ form, errors, showPass, loading, onChange, onTogglePass, on
             value={form.password}
             onChange={(e) => onChange("password", e.target.value)}
             autoComplete="current-password"
+            onKeyDown={(e) => e.key === "Enter" && onSubmit()}
           />
           <button className="lg-eye-btn" type="button" onClick={onTogglePass} tabIndex={-1}>
             {showPass ? (
@@ -297,15 +395,10 @@ function LoginForm({ form, errors, showPass, loading, onChange, onTogglePass, on
         )}
       </button>
 
-      {/* OR divider */}
       <div className="lg-or">
         <span className="lg-or-line" />
-        
         <span className="lg-or-line" />
       </div>
-
-  
-     
     </div>
   );
 }
@@ -342,7 +435,7 @@ function ForgotForm({ email, setEmail, error, loading, sent, onSubmit, onBack })
                 type="email"
                 placeholder="  you@cosmos.edu"
                 value={email}
-                onChange={(e) => { setEmail(e.target.value); }}
+                onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
               />
             </div>
@@ -367,23 +460,6 @@ function ForgotForm({ email, setEmail, error, loading, sent, onSubmit, onBack })
           </button>
         </>
       )}
-    </div>
-  );
-}
-
-// ─── SUCCESS STATE ────────────────────────────────────────────────────────────
-function SuccessState({ name }) {
-  return (
-    <div className="lg-success">
-      <div className="lg-success-orbit">
-        <div className="lg-success-ring" />
-        <div className="lg-success-planet">✓</div>
-      </div>
-      <p className="lg-success-title">Welcome back, {name}</p>
-      <p className="lg-success-sub">Identity confirmed. Redirecting…</p>
-      <div className="lg-success-bar">
-        <div className="lg-success-fill" />
-      </div>
     </div>
   );
 }
